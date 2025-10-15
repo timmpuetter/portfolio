@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TIMM PUETTER Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Akira+Expanded:wght@900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Grundlayout */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      background-color: #0d0d0d;
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    nav img {
+      height: 40px;
+    }
+
+    nav a {
+      margin: 0 1rem;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #6c63ff;
+    }
+
+    /* Header */
+    header {
+      position: relative;
+      height: 65vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    header video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      filter: brightness(50%);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 5rem;
+      font-family: 'Akira Expanded', sans-serif;
+      z-index: 1;
+      text-shadow: 2px 2px 15px rgba(0,0,0,0.5);
+    }
+
+    /* Buttons */
+    .download-btn, .social-btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      transition: all 0.3s;
+      margin-top: 1rem;
+    }
+
+    .download-btn {
+      background-color: #6c63ff;
+    }
+
+    .download-btn:hover {
+      background-color: #5754d9;
+    }
+
+    .social-btn {
+      background-color: #1DA1F2;
+      margin-left: 1rem;
+    }
+
+    .social-btn:hover {
+      background-color: #0d8ddb;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    /* Sections */
+    section {
+      margin: 4rem auto;
+      max-width: 1200px;
+      padding: 2rem;
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      color: #0d0d0d;
+    }
+
+    p {
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    /* YouTube Videos */
+    .youtube-videos {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .youtube-videos iframe {
+      width: 100%;
+      max-width: 560px;
+      height: 315px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
+
+    /* Hochformat Videos */
+    .video-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .video-grid video {
+      width: 100%;
+      max-width: 360px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
+
+    /* Galerie */
+    .gallery-heading, .designs-heading {
+      font-size: 2rem;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      text-align: center;
+      color: #0d0d0d;
+    }
+
+    .image-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .image-grid img {
+      width: 100%;
+      max-width: 320px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .image-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Designs */
+    .design-links {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .design-links a {
+      font-size: 1.1rem;
+      color: #6c63ff;
+      text-decoration: none;
+      border: 2px solid #6c63ff;
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      transition: all 0.3s;
+    }
+
+    .design-links a:hover {
+      background-color: #6c63ff;
+      color: #fff;
+    }
+
+    .design-image {
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .design-image img {
+      max-width: 100%;
+      width: 420px;
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .design-image img:hover {
+      transform: scale(1.02);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      background-color: #0d0d0d;
+      color: #fff;
+      margin-top: 3rem;
+      font-size: 0.95rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 3.5rem;
+      }
+
+      .youtube-videos, .video-grid {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      nav a {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <img src="TPLogoNeu2.png" alt="Logo" />
+    <div>
+      <a href="#">Startseite</a>
+      <a href="#about">Über mich</a>
+      <a href="#werke">Werke</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#designs">Designs</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <video autoplay muted loop>
+      <source src="INsta%20Edit%201.2.mov" type="video/mp4" />
+      Dein Browser unterstützt dieses Videoformat nicht.
+    </video>
+    <h1>TIMM PUETTER</h1>
+  </header>
+
+  <!-- Über mich -->
+  <section id="about">
+    <h2>Über mich</h2>
+    <p><strong>TIMM PUETTER</strong></p>
+
+    <p>Guten Tag, ich bin 20 Jahre alt und studiere seit dem 1. Oktober 2025 <strong>Medien- und Kommunikationsdesign</strong> an der Macromedia Hochschule in Köln. Zuvor habe ich im Sommer 2025 mein <strong>Abitur</strong> gemeinsam mit einer <strong>Ausbildung zum Gestaltungstechnischen Assistenten</strong> am Richard-Riemerschmid-Berufskolleg abgeschlossen.</p>
+
+    <p>Meine Leidenschaft gilt <strong>Design, visueller Kommunikation und Storytelling</strong>. Schon seit meiner Kindheit faszinieren mich Kameras, Fotografie, Videografie und digitale Medien – und genau diese Begeisterung setze ich heute gezielt in <strong>professionelle, kreative Projekte</strong> um.</p>
+
+    <p>Ein besonderer Schwerpunkt liegt bei mir auf <strong>Social Media und digitaler Content-Erstellung</strong>. Ich betreibe meinen Instagram-Account <strong>Timmp.jpg</strong> und den ein oder anderen Faceless TikTok-Kanal, darunter auch meinen aktuellen Account <a href="https://www.tiktok.com/@aiofgermany" target="_blank">@aiofgermany</a>. Dadurch habe ich wertvolle praktische Erfahrung in <strong>Content-Erstellung, Community-Management, Videoproduktion und digitalem Marketing</strong> gesammelt – Fähigkeiten, die ich direkt in neue Projekte einbringe.</p>
+
+    <p>Ich arbeite <strong>zielorientiert, kreativ und zuverlässig</strong> und liebe es, Ideen <strong>von der Konzeption bis zur Umsetzung</strong> zu begleiten. Mein Ziel ist es, <strong>Medienprojekte zu schaffen, die Menschen bewegen, beeindrucken und echten Mehrwert bieten</strong> – und genau diese Expertise bringe ich in Ihr Team ein.</p>
+
+    <div class="button-group">
+      <a href="Lebenlauf Timm Pütter 2025.pdf" class="download-btn" download>Vollständigen Lebenslauf herunterladen</a>
+      <a href="https://www.instagram.com/timmp.jpg/" target="_blank" class="social-btn">Instagram Profil</a>
+    </div>
+
+    <p style="margin-top:1.5rem;"><strong>Kontakt:</strong><br>
+    📧 Email: timm.puetter@gmail.com<br>
+    📱 Telefon: 01523 3843822</p>
+  </section>
+
+  <!-- Werke -->
+  <section id="werke">
+    <h2>Meine Werke</h2>
+
+    <div class="youtube-videos">
+      <iframe src="https://www.youtube.com/embed/jE2-QPWHpFw" allowfullscreen></iframe>
+      <iframe src="https://www.youtube.com/embed/9K1EtKnj3zU" allowfullscreen></iframe>
+    </div>
+
+    <div class="video-grid">
+      <video controls>
+        <source src="ICalledGamesNeptunplatz 1.4 2.MP4" type="video/mp4">
+        Dein Browser unterstützt dieses Videoformat nicht.
+      </video>
+
+      <video controls>
+        <source src="IcalledGameNeumarktFertig2.MP4" type="video/mp4">
+        Dein Browser unterstützt dieses Videoformat nicht.
+      </video>
+
+      <video controls>
+        <source src="TusK_nigsdorf_Video_Final.MP4" type="video/mp4">
+        Dein Browser unterstützt dieses Videoformat nicht.
+      </video>
+    </div>
+  </section>
+
+  <!-- Galerie -->
+  <section id="galerie">
+    <h2 class="gallery-heading">Galerie</h2>
+    <div class="image-grid">
+      <img src="P1095156 2.JPG" alt="">
+      <img src="P1095036 2.JPG" alt="">
+      <img src="P1095051 2.JPG" alt="">
+      <img src="P1094983 2.JPG" alt="">
+      <img src="P1095059.JPG" alt="">
+      <img src="P1095029.JPG" alt="">
+      <img src="P1095006.JPG" alt="">
+      <img src="P1094979 2.JPG" alt="">
+      <img src="P1094554.JPG" alt="">
+      <img src="P1094886.JPG" alt="">
+      <img src="P1094887.JPG" alt="">
+      <img src="P1094922.JPG" alt="">
+      <img src="P1094940.JPG" alt="">
+      <img src="P1094941.JPG" alt="">
+      <img src="image00001.jpeg" alt="">
+      <img src="image00003.jpeg" alt="">
+      <img src="image00005.jpeg" alt="">
+      <img src="image00006.jpeg" alt="">
+      <img src="image00007.jpeg" alt="">
+      <img src="image00008.jpeg" alt="">
+      <img src="image00009.jpeg" alt="">
+      <img src="image00010.jpeg" alt="">
+      <img src="image00013.jpeg" alt="">
+      <img src="image00014.jpeg" alt="">
+      <img src="image00019.jpeg" alt="">
+      <img src="image00023.jpeg" alt="">
+      <img src="image00025.jpeg" alt="">
+      <img src="image00026.jpeg" alt="">
+      <img src="image00030.jpeg" alt="">
+      <img src="image00035.jpeg" alt="">
+      <img src="image00037.jpeg" alt="">
+      <img src="image00038.jpeg" alt="">
+      <img src="image00043.jpeg" alt="">
+      <img src="image00052.jpeg" alt="">
+      <img src="image00065.jpeg" alt="">
+      <img src="image00067.jpeg" alt="">
+      <img src="image00071.jpeg" alt="">
+      <img src="image00073.jpeg" alt="">
+      <img src="image00074.jpeg" alt="">
+      <img src="image00075.jpeg" alt="">
+      <img src="image00076.jpeg" alt="">
+      <img src="image00077.jpeg" alt="">
+    </div>
+  </section>
+
+  <!-- Designs -->
+  <section id="designs">
+    <h2 class="designs-heading">Designs</h2>
+    <div class="design-links">
+      <a href="Flyer GT Pütter Fertig.pdf" download>📄 Flyer GT Pütter – PDF Download</a>
+      <a href="https://xd.adobe.com/view/e9c11404-7b0d-4af5-b1df-8c260a4aca13-bc92/" download>📱 FitFuel App – Adobe XD Datei</a>
+      <a href="BMW420iPlakat.jpg" download>🎨 BMW 420i Plakat – JPG Download</a>
+    </div>
+    <div class="design-image">
+      <img src="BMW420iPlakat.jpg" alt="BMW Plakat Design">
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 TIMM PUETTER. Alle Rechte vorbehalten.
+  </footer>
+
+</body>
+</html>
